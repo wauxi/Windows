@@ -24,7 +24,8 @@ body {
 .window {
   position: absolute;
   width: 500px;
-  height: 900px;
+  /* Keep the title bar and the close button on small screens */
+  height: min(900px, calc(100vh - 16px));
   background: #c0c0c0;
   border: 2px solid #fff;
   display: none;

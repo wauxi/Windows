@@ -23,6 +23,12 @@ export const MINESWEEPER_CONFIG = {
   MAX_HEIGHT_RATIO: 0.90                   // % of viewport height
 };
 
+export const PHOTOBOOTH_CONFIG = {
+  WIDTH: 500,                              // px - window width at full size
+  MIN_HEIGHT: 830,                         // px - below this the lower buttons do not fit, so the app is scaled down
+  VIEWPORT_MARGIN: 16                      // px - same gap as the .window height in style.css
+};
+
 export const SCROLLING = {
   PHOTOBOOTH_SCROLLING: 'no',
   OTHER_APPS_SCROLLING: 'yes'
