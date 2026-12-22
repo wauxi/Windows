@@ -1,4 +1,4 @@
-import { TIMING, DOM_SELECTORS, CSS_CLASSES, APP_NAMES } from './constants.js';
+import { TIMING, DOM_SELECTORS, CSS_CLASSES, APP_NAMES, PHOTOBOOTH_CONFIG } from './constants.js';
 import { windowManager } from './window-manager.js';
 import { memoriesPlayerPreloader } from './memories-preloader.js';
 import { iframeCreator } from './iframe-creator.js';
@@ -6,7 +6,7 @@ import { webampManager } from './webamp-manager.js';
 import { errorDialog } from './error-dialog.js';
 import { getIframeDocument, safeObserveResizeInIframe, safeObserveMutationsInIframe, centerWindowState, getTVComputedSizes, setIframeObserver, getIframeObserver, setMeta } from './dom-helpers.js';
 import { applyIframeStyles, hideDocumentScroll } from './iframe-styles.js';
-import { calculateTVSize, calculateMinesweeperSize } from './size-calculator.js';
+import { calculateTVSize, calculateMinesweeperSize, calculatePhotoboothScale } from './size-calculator.js';
 import { lifecycleManager } from './lifecycle-manager.js';
 
 class AppLauncher {
@@ -130,6 +130,25 @@ class AppLauncher {
     }
 
     windowManager.appendContent(iframe);
+
+    if (appName === APP_NAMES.PHOTOBOOTH) {
+      this.sizePhotobooth(iframe);
+    }
+  }
+
+  // Photobooth does not scroll, so on small screens the whole app is scaled down
+  sizePhotobooth(iframe) {
+    const scale = calculatePhotoboothScale();
+    if (scale === 1) return;
+
+    const fullWidth = iframe.clientWidth;
+    windowManager.setSize(Math.round(PHOTOBOOTH_CONFIG.WIDTH * scale) + 'px');
+
+    const iframeScale = iframe.clientWidth / fullWidth;
+    iframe.style.height = iframe.clientHeight / iframeScale + 'px';
+    iframe.style.width = fullWidth + 'px';
+    iframe.style.transformOrigin = '0 0';
+    iframe.style.transform = `scale(${iframeScale})`;
   }
 
   setupMemoriesPlayerAsync(iframe) {

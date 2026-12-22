@@ -3,7 +3,7 @@
  * Eliminates duplicated measurement and scaling code.
  */
 
-import { TV_CONFIG, MINESWEEPER_CONFIG, UI_DIMENSIONS } from './constants.js';
+import { TV_CONFIG, MINESWEEPER_CONFIG, PHOTOBOOTH_CONFIG, UI_DIMENSIONS } from './constants.js';
 import { getIframeDocument } from './dom-helpers.js';
 import { DOM_SELECTORS } from './constants.js';
 
@@ -124,4 +124,13 @@ export function calculateMinesweeperSize(iframe) {
       windowHeight: MINESWEEPER_CONFIG.DEFAULT_HEIGHT,
     };
   }
+}
+
+/**
+ * Photobooth scale for the current screen. 1 means the window fits at full size.
+ * @returns {number}
+ */
+export function calculatePhotoboothScale() {
+  const available = window.innerHeight - PHOTOBOOTH_CONFIG.VIEWPORT_MARGIN;
+  return Math.min(1, available / PHOTOBOOTH_CONFIG.MIN_HEIGHT);
 }
